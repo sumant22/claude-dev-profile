@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2 — 2026-12-03
+
+- **Safer undo:** backups now keep the files as they were before and after the apply, plus a manifest
+- Undo asks before overwriting a file you edited after the apply, instead of silently replacing it
+- Undo works newest first: run it again to reverse the next older apply. Each undo is marked, and the files it replaces are kept in the backup folder
+- Older backups (1.1.1 and earlier) still restore, after a warning
+- README: uninstalling the plugin does not revert changed files; run undo first
+
 ## 1.1.1 — 2026-12-03
 
 - **Undo fix:** the backup step now writes `created.txt`, so `/dev-profile undo` also removes files the plan created

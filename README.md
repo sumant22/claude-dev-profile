@@ -52,6 +52,8 @@ Plugin skills are namespaced, so after a plugin install every command in this RE
 Prefer the short `/dev-profile`? Use Option 2.
 
 To update, run `claude plugin update dev-profile@claude-dev-profile` in your terminal.
+Uninstalling the plugin does not revert the files it changed. Run `/dev-profile:dev-profile undo` first if
+you want them back.
 To update automatically, open `/plugin` → **Marketplaces** → **claude-dev-profile** → **Enable auto-update**.
 
 ### Option 2 — copy the skill (plain `/dev-profile` command)
@@ -88,7 +90,7 @@ past session transcripts.
 | `/dev-profile` | Full analysis. Read-only. Produces the ten-part report below. |
 | `/dev-profile apply` | Applies the plan you approved in the report. Run it in the same session as the report. |
 | `/dev-profile privacy` | Only the privacy scan: credentials, emails, customer data stored where they should not be. |
-| `/dev-profile undo` | Restores the most recent backup, so a **go** you regret is reversible. |
+| `/dev-profile undo` | Reverses the most recent **go**. Run it again to go further back. Asks before overwriting any file you edited since. |
 
 ### The report
 
@@ -106,7 +108,9 @@ past session transcripts.
 
 Review it. Edit anything. Then say **go**. Claude backs up every file the plan touches to
 `~/.claude/dev-profile-backups/<date-time>/`, applies exactly the approved rows, and lists the final files.
-If you change your mind, `/dev-profile undo` restores that backup.
+If you change your mind, `/dev-profile undo` restores that backup. It works newest first, so running it
+twice undoes the last two applies. If you edited a file after the apply, undo shows what changed and asks
+before overwriting it. Undo keeps a copy of whatever it replaces, and backups are never deleted.
 
 Two checks keep the profile small: a rule goes global only if the same correction shows up in two or more
 projects, and every rule must be concrete enough to point at a moment it was broken. Vague rules are rewritten
