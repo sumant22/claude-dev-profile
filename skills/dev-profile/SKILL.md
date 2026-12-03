@@ -1,6 +1,7 @@
 ---
 name: dev-profile
 description: Analyse how this developer works with Claude and propose a categorised setup — a global developer working profile (personal rules), project memory (facts, patterns, temporary context), team skills (repeatable workflows) and optional hooks — with every recommendation labelled personal or team and nothing written until the developer says go. Use when a developer wants to set up, audit or clean their Claude memory, CLAUDE.md, skills or working preferences. Works for any stack.
+disable-model-invocation: true
 ---
 
 # Developer Working Profile
@@ -152,8 +153,9 @@ explicit confirmation.
 ## Backup and undo
 
 Before writing anything on go, copy every file the plan will change or delete into
-`~/.claude/dev-profile-backups/<YYYY-MM-DD-HHMM>/`, keeping the original relative paths. Only then write. End
-the run by naming the backup folder.
+`~/.claude/dev-profile-backups/<YYYY-MM-DD-HHMM>/`, keeping the original relative paths. In the same folder,
+write `created.txt` listing the full path of every file the plan will create that does not exist yet, one per
+line (write an empty file if there are none). Only then write. End the run by naming the backup folder.
 
 `/dev-profile undo` restores the most recent backup folder: copy each file back to its original location,
 delete any file the plan created that did not exist before (the backup folder lists them in `created.txt`),

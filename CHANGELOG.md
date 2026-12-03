@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-03
+
+- **Undo fix:** the backup step now writes `created.txt`, so `/dev-profile undo` also removes files the plan created
+- **Manual start only:** the skill sets `disable-model-invocation: true`; it runs only when you type the command, never on its own
+- Marketplace entry now carries the plugin version
+- README: plugin installs use `/dev-profile:dev-profile` for every command; Option 2 gives the short form
+
 ## 1.1.0 — 2026-10-04
 
 - **Backup and undo:** on **go**, every file the plan changes is copied to `~/.claude/dev-profile-backups/<date-time>/` first. New `/dev-profile undo` restores the most recent backup
