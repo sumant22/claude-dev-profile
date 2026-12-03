@@ -14,8 +14,8 @@ until approved.
 
 Arguments: `/dev-profile` runs the full analysis. `/dev-profile apply` applies the plan approved earlier in
 this same session; if no report exists in the current conversation, say so and offer to run the analysis
-first instead of guessing a plan. `/dev-profile privacy` runs only Step 4. `/dev-profile undo` restores the
-most recent backup (see Backup and undo).
+first instead of guessing a plan. `/dev-profile privacy` runs only Step 4. `/dev-profile undo` reverses the
+most recent apply that has not been undone yet (see Backup and undo).
 
 ## Step 1 — Gather evidence
 
@@ -152,14 +152,35 @@ explicit confirmation.
 
 ## Backup and undo
 
-Before writing anything on go, copy every file the plan will change or delete into
-`~/.claude/dev-profile-backups/<YYYY-MM-DD-HHMM>/`, keeping the original relative paths. In the same folder,
-write `created.txt` listing the full path of every file the plan will create that does not exist yet, one per
-line (write an empty file if there are none). Only then write. End the run by naming the backup folder.
+**On go, before writing anything,** create `~/.claude/dev-profile-backups/<YYYY-MM-DD-HHMM>/` containing:
 
-`/dev-profile undo` restores the most recent backup folder: copy each file back to its original location,
-delete any file the plan created that did not exist before (the backup folder lists them in `created.txt`),
-and show the list of files restored. Older backups stay on disk for manual recovery; undo never deletes them.
+- `before/` — a copy of every file the plan will change or delete, as it is now
+- `manifest.txt` — one line per file the plan touches: `<changed|created|deleted><TAB><full original
+  path><TAB><copy name>`. The copy name is unique within the folder (for example `01-CLAUDE.md`,
+  `02-CLAUDE.md`, since the global and repo `CLAUDE.md` share a name) and is used in both `before/` and
+  `after/`; a created file has no `before/` copy and a deleted file has no `after/` copy
+
+Only then write. **After writing,** copy every changed or created file, as written, into `after/`. End the run
+by naming the backup folder. The `after/` copies let undo tell whether the developer edited a file since.
+
+**`/dev-profile undo`** works newest first, like a stack:
+
+1. List the backup folders, newest first, each with date, number of files and status (applied / undone).
+   Select the newest one without `undone.txt`. Say what it will restore and delete, and wait for yes.
+2. For each file, compare its current state with the state the apply left (its `after/` copy, or absent for
+   a deleted file):
+   - unchanged → restore it from `before/` (changed or deleted files) or delete it (created files)
+   - different, because the developer edited it since → show the difference and ask: restore anyway (their
+     edits are lost), keep the current file, or stop. Never overwrite an edited file without that answer
+   - a changed or created file is now missing → say so; restore a changed file only after a yes
+3. Before overwriting or deleting anything, copy the current version into `<backup folder>/before-undo/`, so
+   undo itself can be reversed by hand.
+4. Write `undone.txt` (date and list of files restored, kept and deleted) into the backup folder, and show
+   the same list. Running undo again then reverses the next older apply.
+
+Never delete a backup folder. Backups made before 1.1.2 have no `manifest.txt` (originals at the folder root,
+plus `created.txt`): restore them the old way, but first warn that edits made since the apply cannot be
+detected and wait for yes.
 
 ## Sharing this skill
 
