@@ -159,11 +159,18 @@ CHANGELOG.md                      release notes
 
 ## Roadmap
 
-Ideas for upcoming versions. What gets built next depends on your feedback.
+Ideas for upcoming versions, in planned order. What gets built next depends on your feedback.
 
-- **`/dev-profile check`:** see which rules are working, which never fire, and which corrections still repeat
-- **Export to other AI tools:** write your rules to `AGENTS.md` (Codex, Cursor, Copilot) plus a paste-ready ChatGPT version
-- **Secret cleanup:** help clearing passwords or tokens left in old session transcripts
+1. **Faster, safer transcript reading:** a small script that extracts only your own messages from session
+   transcripts and masks secrets, so every command runs faster, cheaper and more consistently
+2. **`/dev-profile check`:** see which rules are working, which never fire, and which corrections still repeat
+3. **Export to `AGENTS.md`:** write your rules where Codex, Cursor and Copilot read them
+4. **`/dev-profile team`:** merge several developers' reports; rules everyone shares go to the repo
+   `CLAUDE.md`, the rest stay personal
+5. **Secrets report for transcripts:** `/dev-profile privacy` also scans old session transcripts and lists
+   any passwords or tokens found, with steps to rotate them. Report only; transcripts are never edited
+6. **Hooks from hard rules:** offer to turn "never" rules (such as "never commit without go") into hooks
+   that actually block the action
 
 Have an idea or a problem? [Open an issue](https://github.com/sumant22/claude-dev-profile/issues).
 
