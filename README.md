@@ -47,7 +47,9 @@ Run these in Claude Code in a **terminal**. IDE extensions (VS Code, JetBrains a
 /plugin install dev-profile@claude-dev-profile
 ```
 
-Plugin skills are namespaced, so the command is `/dev-profile:dev-profile`.
+Plugin skills are namespaced, so after a plugin install every command in this README starts with
+`/dev-profile:dev-profile` instead of `/dev-profile` (for example `/dev-profile:dev-profile undo`).
+Prefer the short `/dev-profile`? Use Option 2.
 
 To update, run `claude plugin update dev-profile@claude-dev-profile` in your terminal.
 To update automatically, open `/plugin` → **Marketplaces** → **claude-dev-profile** → **Enable auto-update**.
@@ -77,6 +79,9 @@ cp -r claude-dev-profile/skills/dev-profile <your-repo>/.claude/skills/
 Start a new Claude Code session. `/dev-profile` appears in the skill list.
 
 ## Use
+
+The skill runs only when you type the command. Claude never starts it on its own, because it reads your
+past session transcripts.
 
 | Command | What happens |
 |---|---|
